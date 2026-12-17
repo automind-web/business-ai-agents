@@ -1,0 +1,32 @@
+{
+  "agent_id": "sales",
+  "company_context": {
+    "name": "Example business",
+    "market": "Kazakhstan",
+    "language": "ru"
+  },
+  "authorized_source_ids": [
+    "demo-catalog"
+  ],
+  "allowed_read_tools": [
+    "read_catalog",
+    "read_lead"
+  ],
+  "approval_required_tools": [
+    "send_message",
+    "write_crm"
+  ],
+  "deny_unlisted_tools": true,
+  "authorization": "server_enforced",
+  "approval": {
+    "bind_to_user_and_exact_payload": true,
+    "expiry_seconds": 300,
+    "recheck_permissions": true,
+    "idempotency_required": true
+  },
+  "logging": {
+    "redact_personal_data": true,
+    "log_tool_outcomes": true
+  },
+  "escalation_contact": "[approved operator]"
+}
